@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Swashree</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Poppins, Arial, sans-serif;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+}
+
+/* Slides */
+.slide {
+  display: none;
+  height: 100vh;
+  width: 100vw;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  animation: fade 0.6s ease;
+}
+
+.slide.active {
+  display: flex;
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+h1 {
+  color: #fff;
+  font-size: 3rem;
+  text-align: center;
+  margin-bottom: 20px;
+  text-shadow: 0 5px 15px rgba(0,0,0,0.4);
+}
+
+.meme {
+  background: rgba(255,255,255,0.25);
+  color: white;
+  padding: 15px 30px;
+  border-radius: 25px;
+  margin: 10px;
+  font-size: 1.4rem;
+}
+
+/* Buttons */
+button {
+  padding: 15px 35px;
+  border-radius: 40px;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  margin: 15px;
+  transition: 0.3s ease;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+.yes {
+  background: #00e676;
+}
+
+.no {
+  background: #ff1744;
+  color: white;
+  position: relative;
+}
+
+/* Meme wall */
+.final {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.meme-wall {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 15px;
+  padding: 20px;
+  max-width: 900px;
+}
+
+.meme-card {
+  background: rgba(255,255,255,0.2);
+  border-radius: 25px;
+  padding: 20px;
+  text-align: center;
+  color: white;
+  font-size: 1.2rem;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+  animation: float 2.5s ease-in-out infinite;
+}
+
+.meme-card span {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: 10px;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.footer-text {
+  margin-top: 20px;
+  font-size: 2.6rem;
+  color: white;
+  text-shadow: 0 5px 15px rgba(0,0,0,0.4);
+}
+</style>
+</head>
+
+<body>
+
+<!-- SLIDE 1 -->
+<div class="slide active" id="slide1">
+  <h1>🎉 HAPPY BIRTHDAY SWASHREE 🎂</h1>
+  <div class="meme">POV: Today you’re the main character 😎</div>
+  <div class="meme">Cake loading… ██████ 99% 🎂🔥</div>
+  <button class="yes" onclick="nextSlide()">Next ➡</button>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="slide" id="slide2">
+  <h1>Gift chahiye? 🎁</h1>
+  <div>
+    <button class="yes" onclick="nextSlide()">YES 😍</button>
+    <button class="no" id="noBtn">NO 🙄</button>
+  </div>
+</div>
+
+<!-- SLIDE 3 -->
+<div class="slide final" id="slide3">
+  <div class="meme-wall">
+    <div class="meme-card"><span>😂</span>When cake arrives</div>
+    <div class="meme-card"><span>🎂</span>Cake > Everything</div>
+    <div class="meme-card"><span>🔥</span>Birthday vibes only</div>
+    <div class="meme-card"><span>😎</span>Queen of the day</div>
+    <div class="meme-card"><span>🎉</span>Party mode ON</div>
+    <div class="meme-card"><span>💖</span>Too cool to age</div>
+  </div>
+  <div class="footer-text">💖 HAPPY BIRTHDAY !!! 💖</div>
+</div>
+
+<script>
+let current = 1;
+
+function nextSlide() {
+  document.getElementById("slide" + current).classList.remove("active");
+  current++;
+  document.getElementById("slide" + current).classList.add("active");
+}
+
+// NO button escape
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", () => {
+  noBtn.style.position = "absolute";
+  noBtn.style.left = Math.random() * (window.innerWidth - 120) + "px";
+  noBtn.style.top = Math.random() * (window.innerHeight - 60) + "px";
+});
+</script>
+
+</body>
+</html>
